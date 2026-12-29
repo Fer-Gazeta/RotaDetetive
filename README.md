@@ -209,13 +209,27 @@ Os nomes e caminhos dos notebooks devem seguir a estrutura disponibilizada neste
 
 ## 11. Evidências do projeto
 
-As evidências da execução e da arquitetura serão disponibilizadas na pasta `evidencias/`, incluindo:
+### Arquitetura Medallion
 
-- Configuração do Databricks Workflow.
-- DAG com as tarefas encadeadas.
-- Execução concluída com sucesso.
-- Dashboard analítico.
-- Diagrama da arquitetura Medallion.
+![Arquitetura Medallion](docs/arquitetura_medallion.png)
+
+### Databricks Workflow
+
+**DAG — Dependências das tarefas**
+
+![Workflow DAG](evidencias/workflow_dag.PNG)
+
+**Execução concluída com sucesso**
+
+![Workflow Succeeded](evidencias/workflow_execucao_sucesso.PNG)
+
+A execução demonstrada apresenta:
+- Status: Succeeded
+- Tarefas concluídas: 7 de 7
+- Duração: 3 minutos e 22 segundos
+- Consultas executadas: 173
+- Linhas lidas: 38.771
+- Linhas gravadas: 2.864
 
 ## 12. Considerações finais
 
