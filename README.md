@@ -87,39 +87,82 @@ Tabelas complementares de auditoria e documentação também são mantidas na ca
 
 ## 5. Modelo de dados — Gold
 
-O modelo analítico utiliza dimensões, fatos e tabelas agregadas.
+A camada Gold disponibiliza estruturas analíticas organizadas em dimensões, tabela fato e tabelas agregadas, permitindo análises geográficas, temporais, meteorológicas e de rotas.
 
-### Dimensões
+### 5.1 Dimensões
 
 **dim_municipio**
 
-Armazena informações de identificação dos municípios.
+Dimensão geográfica com informações dos municípios brasileiros.
+
+Principais atributos:
+- municipio_id
+- municipio_nome
+- uf_sigla
+- uf_nome
+- regiao_nome
+- mesorregiao_nome
+- microrregiao_nome
 
 **dim_data**
 
-Disponibiliza atributos de referência temporal para análises.
+Dimensão calendário utilizada para análises temporais.
 
-### Tabela fato
+Principais atributos:
+- data_id
+- data
+- ano
+- mes
+- nome_mes
+- trimestre
+- dia
+- dia_semana
+- dia_semana_numero
+
+### 5.2 Tabela fato
 
 **fato_rota_clima**
 
-Integra informações de rotas e condições meteorológicas associadas aos municípios de origem e destino.
+Integra informações de rotas calculadas pelo OSRM com observações meteorológicas dos municípios de origem e destino.
 
-Permite analisar:
+A granularidade pretendida é uma combinação de rota e horário de observação meteorológica.
 
-- Município de origem e destino.
-- Distância estimada da rota.
-- Duração estimada do deslocamento.
-- Informações meteorológicas.
-- Data e horário das observações.
+Principais indicadores e atributos:
+- origem_id e destino_id
+- data_hora e data_id
+- distancia_km
+- duracao_minutos
+- temperatura_origem e temperatura_destino
+- precipitacao_origem e precipitacao_destino
+- umidade_origem e umidade_destino
+- vento_origem e vento_destino
+- velocidade_media_estimada_kmh
+- precipitacao_media_mm
+- diferenca_temperatura
 
-### Tabelas agregadas
+A velocidade média é calculada matematicamente com base na distância e duração estimada pelo OSRM, não representando uma medição real de deslocamento.
 
-| Tabela | Finalidade |
+### 5.3 Tabelas agregadas
+
+| Tabela | Descrição |
 |---|---|
-| agg_ranking_rotas | Classificação das rotas por distância |
-| agg_clima_municipio | Indicadores meteorológicos por município |
-| agg_clima_diario | Indicadores meteorológicos por dia |
+| agg_ranking_rotas | Ranking de rotas por distância e duração estimada. |
+| agg_clima_municipio | Indicadores meteorológicos agrupados por município. |
+| agg_clima_diario | Indicadores meteorológicos agrupados por município e dia. |
+
+### 5.4 Relacionamentos lógicos
+
+O modelo utiliza as seguintes chaves de relacionamento:
+
+- dim_municipio.municipio_id com fato_rota_clima.origem_id.
+- dim_municipio.municipio_id com fato_rota_clima.destino_id.
+- dim_data.data_id com fato_rota_clima.data_id.
+
+Esses relacionamentos representam a estrutura lógica do modelo analítico.
+
+### 5.5 Fluxo analítico
+
+Os dados tratados na Silver são utilizados para construir as dimensões, a tabela fato e as agregações da Gold, disponibilizando informações para consultas SQL e dashboards no Databricks AI/BI.
 
 ## 6. Orquestração — Databricks Workflows
 
